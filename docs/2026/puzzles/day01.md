@@ -9,6 +9,7 @@ https://adventofcode.com/2026/day/1
 ## Solutions from the community
 
 - [Solution](https://github.com/Philippus/adventofcode/blob/main/src/main/scala/adventofcode2026/Day01.scala) by [Philippus Baalman](https://github.com/philippus)
+- [Writeup](https://project.bulbyvr.net/aoc-writeups/2026/day01.html) by [BulbyVR](https://github.com/TheDrawingCoder-Gamer)
 
 Share your solution to the Scala community by editing this page.
 You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/945)
