@@ -88,11 +88,11 @@ Here is our implementation:
 class DijkstraSolver(initialSituation: Situation):
   private val bestSituations = mutable.Map(initialSituation -> 0)
   private val situationsToExplore =
-    mutable.PriorityQueue((initialSituation, 0))(Ordering.by((_, energy) => -energy))
+    mutable.PriorityQueue((initialSituation, 0))(using Ordering.by((_, energy) => -energy))
 
   @tailrec
   final def solve(): Energy =
-    val (situation, energy) = situationsToExplore.dequeue
+    val (situation, energy) = situationsToExplore.dequeue()
     if situation.isFinal then energy
     else if bestSituations(situation) < energy then solve()
     else
@@ -244,11 +244,11 @@ object Situation:
 class DijkstraSolver(initialSituation: Situation):
   private val bestSituations = mutable.Map(initialSituation -> 0)
   private val situationsToExplore =
-    mutable.PriorityQueue((initialSituation, 0))(Ordering.by((_, energy) => -energy))
+    mutable.PriorityQueue((initialSituation, 0))(using Ordering.by((_, energy) => -energy))
 
   @tailrec
   final def solve(): Energy =
-    val (situation, energy) = situationsToExplore.dequeue
+    val (situation, energy) = situationsToExplore.dequeue()
     if situation.isFinal then energy
     else if bestSituations(situation) < energy then solve()
     else
