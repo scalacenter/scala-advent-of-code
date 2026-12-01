@@ -20,7 +20,7 @@ def template(title: String, day: Int, year: Int) =
     |## Solutions from the community
     |
     |Share your solution to the Scala community by editing this page.
-    |You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/842)
+    |You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/945)
     |""".stripMargin
 
 def scrapeTitle(day: Int, year: Int) =

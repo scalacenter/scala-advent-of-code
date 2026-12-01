@@ -11,4 +11,4 @@ https://adventofcode.com/2026/day/1
 - [Solution](https://github.com/Philippus/adventofcode/blob/main/src/main/scala/adventofcode2026/Day01.scala) by [Philippus Baalman](https://github.com/philippus)
 
 Share your solution to the Scala community by editing this page.
-You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/842)
+You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/945)
