@@ -6,6 +6,11 @@ import scala.util.{Try, Failure, Success}
 import scala.scalajs.js.annotation.JSExportTopLevel
 
 object Solver:
+  private val solutions2026: Map[String, String => Any] =
+    // import adventofcode2026.*
+    Map(
+    )
+
   private val solutions2025: Map[String, String => Any] =
     import adventofcode2025.*
     Map(
@@ -132,6 +137,7 @@ object Solver:
 
   private val solutions: Map[String, Map[String, String => Any]] =
     Map(
+      "2026" -> solutions2026,
       "2025" -> solutions2025,
       "2024" -> solutions2024,
       "2023" -> solutions2023,

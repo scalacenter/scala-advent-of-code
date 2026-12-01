@@ -41,6 +41,9 @@ const sidebars = {
     'introduction',
     'setup',
     {
+      "2026 Puzzles": buildSidebar('2026/puzzles'),
+    },
+    {
       "2025 Puzzles": buildSidebar('2025/puzzles'),
     },
     {

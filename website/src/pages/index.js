@@ -45,6 +45,11 @@ function HomepageHeader() {
             to="/2025/">
             2025
           </Link>
+          <Link
+            className={`${styles.button} button button--secondary button--lg`}
+            to="/2026/">
+            2026
+          </Link>
         </div>
       </div>
     </header>

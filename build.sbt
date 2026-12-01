@@ -6,7 +6,7 @@ lazy val adventOfCode = project
   .in(file("."))
   .enablePlugins(ScalaJSPlugin)
   .settings(
-    Seq("2021", "2022", "2023", "2024", "2025")
+    Seq("2021", "2022", "2023", "2024", "2025", "2026")
       .map(year => (Compile / sourceGenerators) += taskPatchSolutions(year).taskValue),
     Compile / managedSourceDirectories := Nil,
     run / fork := true,

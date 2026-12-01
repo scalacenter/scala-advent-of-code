@@ -100,6 +100,12 @@ const config = {
           {
             type: 'dropdown',
             position: 'left',
+            label: 'Puzzles 2026',
+            items: buildDropdown('2026/puzzles')
+          },
+          {
+            type: 'dropdown',
+            position: 'left',
             label: 'Puzzles 2025',
             items: buildDropdown('2025/puzzles')
           },
@@ -146,6 +152,10 @@ const config = {
               {
                 label: 'Setup',
                 to: '/setup',
+              },
+              {
+                label: 'Puzzles 2026',
+                to: '2026/puzzles/day01',
               },
               {
                 label: 'Puzzles 2025',
