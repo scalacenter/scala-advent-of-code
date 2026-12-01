@@ -96,7 +96,7 @@ This is how we can solve part 2 after implementing the basin creation for a sing
   basins
     .to(LazyList)
     .map(_.size)
-    .sorted(Ordering[Int].reverse)
+    .sorted(using Ordering[Int].reverse)
     .take(3)
     .product
 ```
