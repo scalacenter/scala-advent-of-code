@@ -1,6 +1,6 @@
 import java.io.File
 
-ThisBuild / scalaVersion := "3.7.4"
+ThisBuild / scalaVersion := "3.10.1"
 
 lazy val adventOfCode = project
   .in(file("."))
