@@ -94,7 +94,7 @@ def part2(input: String): Int =
   basins
     .to(LazyList)
     .map(_.size)
-    .sorted(Ordering[Int].reverse)
+    .sorted(using Ordering[Int].reverse)
     .take(3)
     .product
 
