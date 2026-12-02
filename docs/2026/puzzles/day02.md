@@ -10,6 +10,7 @@ https://adventofcode.com/2026/day/2
 
 - [Solution](https://github.com/bishabosha/advent-of-code-2026/blob/main/day02.scala) by [Jamie Thompson](https://github.com/bishabosha)
 - [Solution](https://github.com/Jannyboy11/AdventOfCode2026/blob/master/src/main/scala/day02/Day02.scala) by [Jan Boerman](https://github.com/Jannyboy11)
+- [Solution](https://github.com/omar-s-ta/advent-of-code/blob/main/2026/scalas/aoc/src/Day02.scala) by [Omar Saber](https://github.com/omar-s-ta)
 
 Share your solution to the Scala community by editing this page.
 You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/945)
