@@ -8,5 +8,7 @@ https://adventofcode.com/2026/day/3
 
 ## Solutions from the community
 
+- [Solution](https://scastie.scala-lang.org/johnduffell/pK62cPTrQou3F4XoUC2g5g/33) by [johnduffell](https://github.com/johnduffell)
+
 Share your solution to the Scala community by editing this page.
 You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/945)
