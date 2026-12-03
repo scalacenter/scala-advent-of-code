@@ -2,6 +2,8 @@ import Solver from "../../../../../website/src/components/Solver.js"
 
 # Day 2: Fulminating Farmland
 
+by [johnduffell](https://github.com/johnduffell)
+
 ## Puzzle description
 
 https://adventofcode.com/2026/day/2
