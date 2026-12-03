@@ -15,11 +15,6 @@ https://adventofcode.com/2026/day/2
 
 ## Overview of part 1
 
-Part one of this puzzle will be very familiar to anyone who has played
-the [Insey
-Winsey Spider game](https://www.orchardtoys.com/products/insey-winsey-spider-game)
-using the shapes dice!
-
 You have a repeating loop of six letters (the waypoints), and an arbitrary list
 of letters taken from those letters (the program).
 
@@ -40,7 +35,7 @@ from red to that colour waypoint. Note that `r` is assigned 6 rather than 0.
 ```scala
 val program = "obbvb" // replace this with your input
 
-val waypointOrder = "oygbvr"
+val waypointOrder = "oygbvr" // shift r to the end so that it is at offset 6
 val letterToOffset = waypointOrder.toList.zip(LazyList.from(1)).toMap
 
 val indices = program.map(letterToOffset)
@@ -124,6 +119,39 @@ val result2 = (wrapArounds * 6) + finalColour
 ```
 
 The time complexity is O(n) as we call minOption on indices.
+
+Here is the whole program in one place:
+
+```scala
+val program = "obbvb" // replace this with your input
+
+val waypointOrder = "oygbvr"
+val letterToOffset = waypointOrder.toList.zip(LazyList.from(1)).toMap
+
+def part1(input: String) = {
+  val indices = program.map(letterToOffset)
+
+  val startPos = 0
+  val result1 = indices.foldLeft(startPos) { (curPos, nextColour) =>
+    val increment = Math.floorMod(nextColour - curPos - 1, 6) + 1
+    curPos + increment
+  }
+  result1
+}
+
+def part2(input: String) = {
+  val indices = program.map(letterToOffset)
+
+  val finalColour = indices.minOption.getOrElse(6)
+  val wrapArounds = indices.length - 1
+  val result2 = (wrapArounds * 6) + finalColour
+
+  result2
+}
+
+part1(program)
+part2(program)
+```
 
 ## Solutions from the community
 
