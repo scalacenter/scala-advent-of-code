@@ -8,6 +8,7 @@ https://adventofcode.com/2026/day/3
 
 ## Solutions from the community
 
+- [Solution](https://github.com/Philippus/adventofcode/blob/main/src/main/scala/adventofcode2026/Day03.scala) by [Philippus Baalman](https://github.com/philippus)
 - [Solution](https://scastie.scala-lang.org/johnduffell/pK62cPTrQou3F4XoUC2g5g/33) by [johnduffell](https://github.com/johnduffell)
 
 Share your solution to the Scala community by editing this page.
