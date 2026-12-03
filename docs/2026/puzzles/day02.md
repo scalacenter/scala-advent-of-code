@@ -123,32 +123,28 @@ The time complexity is O(n) as we call minOption on indices.
 Here is the whole program in one place:
 
 ```scala
-val program = "obbvb" // replace this with your input
-
 val waypointOrder = "oygbvr"
 val letterToOffset = waypointOrder.toList.zip(LazyList.from(1)).toMap
 
 def part1(input: String) = {
-  val indices = program.map(letterToOffset)
+  val indices = input.map(letterToOffset)
 
   val startPos = 0
-  val result1 = indices.foldLeft(startPos) { (curPos, nextColour) =>
+  indices.foldLeft(startPos) { (curPos, nextColour) =>
     val increment = Math.floorMod(nextColour - curPos - 1, 6) + 1
     curPos + increment
   }
-  result1
 }
 
 def part2(input: String) = {
-  val indices = program.map(letterToOffset)
+  val indices = input.map(letterToOffset)
 
   val finalColour = indices.minOption.getOrElse(6)
   val wrapArounds = indices.length - 1
-  val result2 = (wrapArounds * 6) + finalColour
-
-  result2
+  (wrapArounds * 6) + finalColour
 }
 
+val program = "obbvb" // replace this with your input
 part1(program)
 part2(program)
 ```
