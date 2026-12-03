@@ -155,12 +155,11 @@ part2(program)
 
 ## Solutions from the community
 
-- [Solution](https://github.com/bishabosha/advent-of-code-2026/blob/main/day02.scala)
-  by [Jamie Thompson](https://github.com/bishabosha)
-- [Solution](https://github.com/Jannyboy11/AdventOfCode2026/blob/master/src/main/scala/day02/Day02.scala)
-  by [Jan Boerman](https://github.com/Jannyboy11)
-- [Solution](https://scastie.scala-lang.org/johnduffell/Lsb8hSdoQRiNceUToelC8w/112)
-  by [johnduffell](https://github.com/johnduffell)
+- [Solution](https://github.com/bishabosha/advent-of-code-2026/blob/main/day02.scala) by [Jamie Thompson](https://github.com/bishabosha)
+- [Solution](https://github.com/Jannyboy11/AdventOfCode2026/blob/master/src/main/scala/day02/Day02.scala) by [Jan Boerman](https://github.com/Jannyboy11)
+- [Solution](https://codeberg.org/nichobi/adventofcode/src/branch/main/2026/02/solution.scala) by [Nicholas Boyd Isacsson](https://codeberg.org/nichobi)
+- [Solution](https://github.com/omar-s-ta/advent-of-code/blob/main/2026/scalas/aoc/src/Day02.scala) by [Omar Saber](https://github.com/omar-s-ta)
+- [Solution](https://scastie.scala-lang.org/johnduffell/Lsb8hSdoQRiNceUToelC8w/112) by [johnduffell](https://github.com/johnduffell)
 
 Share your solution to the Scala community by editing this page.
 You can even write the whole
