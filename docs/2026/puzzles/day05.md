@@ -86,11 +86,12 @@ enum Button:
 ## Part 1
 
 Part 1 asks us to sum all the distinct values that are reachable
-after pressing three buttons on the microwave. With ten buttons, the
-exponential search space is bounded by $10^n$ for $n$ button presses
-(for each value, the ten buttons can lead to ten potential new values).
+after pressing three buttons on the microwave.
+
+With $B$ buttons, the exponential search space is bounded by $B^n$ for $n$ button presses
+(for each value, a button press can lead to $B$ potential new values).
 While this does grow rapidly, after only three presses there are at
-most 1000 values.
+most 729 values for 9 buttons (the input) so performance is not a concern.
 
 ### Solution overview
 
@@ -107,7 +108,7 @@ over all of the values that result from repeatedly applying
   by the button presses so far.
 - Our initial value `a` will be `Set(0L)`, the displayed value after
   no button presses.
-- Our step function `f` will by the result of applying all the buttons
+- Our step function `f` will be the result of applying all the buttons
   to all the values in the set.
 
 We will then discard the first three values of the iterator (the state
@@ -133,7 +134,7 @@ def part1(input: String): Long =
 This solution is largely equivalent to a recursive function, as below.
 Recursive solutions can be hazardous in Advent of Code as deep search
 spaces can lead to [stack overflow](https://en.wikipedia.org/wiki/Stack_overflow),
-although not in a tail-recursive case like this.
+although not at depth 3, and not in a tail-recursive function like this.
 
 ```scala
   @tailrec def loop(values: Set[Long], depth: Int): Set[Long] =
