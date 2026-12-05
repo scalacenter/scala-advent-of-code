@@ -138,7 +138,7 @@ bit, our Part 1 solution tackles this in under 500 ms.
 
 ```scala
 val barcode = input.replaceAllLiterally("\n", "")
-(1 to barcode.length).find(solutionExists(barcode, _)).get
+(1 to barcode.length).find(solutionExists(barcode.toList, _)).get
 ```
 
 Good enough for North Pole work!
