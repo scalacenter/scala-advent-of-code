@@ -202,10 +202,10 @@ stops changing. This is tail recursive, so stack safe. If we used
 a non tail-recursive solution, it would crash with a stack overflow.
 
 ```scala
-  @tailrec def loop(prior: Set[Long], values: Set[Long]): Set[Long] =
+  @tailrec def loop(values: Set[Long], prior: Set[Long]): Set[Long] =
     if values.size == prior.size then values
-    else loop(values, values ++ values.flatMap(v => buttons.map(_.update(v)).filter(_ < 10000)))
-  loop(Set.empty, Set(0L)).sum
+    else loop(values ++ values.flatMap(v => buttons.map(_.update(v)).filter(_ < 10000)), values)
+  loop(Set(0L), Set.empty).sum
 ```
 
 We can also solve this problem using very similar code to part
@@ -261,7 +261,7 @@ def part2Alt(input: String): Long =
   val buttons = parse(input)
   @tailrec def loop(values: Set[Long], prior: Set[Long]): Set[Long] =
     if values.size == prior.size then values
-    else loop(values, values ++ values.flatMap(v => buttons.map(_.update(v)).filter(_ < 10000)))
+    else loop(values ++ values.flatMap(v => buttons.map(_.update(v)).filter(_ < 10000)), values)
   loop(Set(0L), Set.empty).sum
 end part2Alt
 
