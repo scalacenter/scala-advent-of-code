@@ -11,8 +11,9 @@ https://adventofcode.com/2026/day/1
 ## Solution Summary
 
 1. Parse the input into a sequence of `Long` values.
-2. Find the equations that can be made valid with the different operators (`*`, `+` and/or `||`).
-3. Sum the test values of the equations that are possibly true
+2. Order the list
+3. Take the 3 most (and in part 2 least) common IDs in the list
+4. Multiply them
 
 ### Parsing
 
