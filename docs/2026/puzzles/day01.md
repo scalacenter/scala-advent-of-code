@@ -29,7 +29,7 @@ def parse(input: String): Seq[Long] =
 
 ### Part 1
 
-We are asked to find the 3 most common IDs in the list, for this we can make use of the various methods that exist in the collection library.
+We are asked to find and multiply the 3 most common IDs in the list, for this we can make use of the various methods that exist in the collection library.
 
 We can use a combination of `groupMapReduce` and the `identity` function to change the list of IDs into a map from ID to the number of occurrences of the ID in the list.
 To make it easier to read we hide this implementation behind an `occurrences` extension method.
