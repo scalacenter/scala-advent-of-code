@@ -2,6 +2,8 @@ import Solver from "../../../../../website/src/components/Solver.js"
 
 # Day 4: Perilous Pier
 
+by [@javadocmd](https://github.com/JavadocMD)
+
 ## Puzzle description
 
 https://adventofcode.com/2026/day/4
