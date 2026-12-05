@@ -8,6 +8,8 @@ https://adventofcode.com/2026/day/4
 
 ## Solutions from the community
 
+- [Solution](https://github.com/Jannyboy11/AdventOfCode2026/blob/master/src/main/scala/day04/Day04.scala) by [Jan Boerman](https://x.com/JanBoerman95)
+- [Writeup](https://project.bulbyvr.net/aoc-writeups/2026/day04.html) by [BulbyVR](https://github.com/TheDrawingCoder-Gamer)
 - [Solution](https://github.com/YannMoisan/advent-of-code/blob/master/2026/src/main/scala/Day4.scala) by [Yann Moisan](https://github.com/YannMoisan)
 
 Share your solution to the Scala community by editing this page.
