@@ -200,7 +200,7 @@ iterate on pressing buttons until the set of values encountered
 stops changing. This is tail recursive, so stack safe. If we used
 a non tail-recursive solution, it would crash with a stack overflow.
 
-```scala3
+```scala
   @tailrec def loop(prior: Set[Long], values: Set[Long]): Set[Long] =
     if values.size == prior.size then values
     else loop(values, values ++ values.flatMap(v => buttons.map(_.update(v)).filter(_ < 10000)))
