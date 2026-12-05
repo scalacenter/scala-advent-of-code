@@ -217,6 +217,11 @@ that would be no fun.
 The full solution is as follows:
 
 ```scala
+import scala.annotation.tailrec
+import scala.collection.immutable.Queue
+
+import Button.*
+
 def part1(input: String): Long =
   val buttons = parse(input)
   Iterator
@@ -288,6 +293,7 @@ def parse(input: String): Array[Button] =
       case s"[oct]"                  => Octal
       case s"[bksp]"                 => Backspace
       case unknown                   => throw Error(unknown)
+end parse
 
 object Int:
   def unapply(string: String): Option[Int] = string.toIntOption
