@@ -75,7 +75,7 @@ a new value according to the specified rules:
 ```scala
 enum Button:
   def update(value: Long): Long = this match
-    case Append(i)     => value * 10 + i
+    case Append(i)     => s"$value$i".toLong
     case Multiply(i)   => value * i
     case Divide(i)     => value / i
     case Replace(a, b) => value.toString.replace(a.toString, b.toString).toLong
