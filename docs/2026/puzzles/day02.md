@@ -159,6 +159,7 @@ part2(program)
 - [Solution](https://github.com/Philippus/adventofcode/blob/main/src/main/scala/adventofcode2026/Day02.scala) by [Philippus Baalman](https://github.com/philippus)
 - [Solution](https://github.com/YannMoisan/advent-of-code/blob/master/2026/src/main/scala/Day2.scala) by [Yann Moisan](https://github.com/YannMoisan)
 - [Writeup](https://project.bulbyvr.net/aoc-writeups/2026/day02.html) by [BulbyVR](https://github.com/TheDrawingCoder-Gamer)
+- [Solution](https://github.com/merlinorg/advent-of-code/blob/main/src/main/scala/year2026/day02.scala) by [merlin](https://github.com/merlinorg)
 
 Share your solution to the Scala community by editing this page.
 You can even write the whole

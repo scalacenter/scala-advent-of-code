@@ -80,6 +80,7 @@ def part2(input: String): Long =
 - [Solution](https://github.com/YannMoisan/advent-of-code/blob/master/2026/src/main/scala/Day1.scala) by [Yann Moisan](https://github.com/YannMoisan)
 - [Solution](https://github.com/bishabosha/advent-of-code-2026/blob/main/day01.scala) by [Jamie Thompson](https://github.com/bishabosha)
 - [Solution](https://github.com/w-r-z-k/aoc2026/blob/main/src/main/scala/Day01.scala) by [Richard W](https://github.com/w-r-z-k)
+- [Solution](https://github.com/merlinorg/advent-of-code/blob/main/src/main/scala/year2026/day01.scala) by [merlin](https://github.com/merlinorg)
 
 Share your solution to the Scala community by editing this page.
 You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/945)
