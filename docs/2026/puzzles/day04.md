@@ -12,8 +12,8 @@ https://adventofcode.com/2026/day/4
 - [Solution](https://github.com/Jannyboy11/AdventOfCode2026/blob/master/src/main/scala/day04/Day04.scala) by [Jan Boerman](https://x.com/JanBoerman95)
 - [Writeup](https://project.bulbyvr.net/aoc-writeups/2026/day04.html) by [BulbyVR](https://github.com/TheDrawingCoder-Gamer)
 - [Solution](https://github.com/YannMoisan/advent-of-code/blob/master/2026/src/main/scala/Day4.scala) by [Yann Moisan](https://github.com/YannMoisan)
-
 - [Solution](https://github.com/Philippus/adventofcode/blob/main/src/main/scala/adventofcode2026/Day04.scala) by [Philippus Baalman](https://github.com/philippus)
+- [Solution](https://github.com/bishabosha/advent-of-code-2026/blob/main/day04.scala) by [Jamie Thompson](https://github.com/bishabosha)
 
 Share your solution to the Scala community by editing this page.
 You can even write the whole article! [Go here to volunteer](https://github.com/scalacenter/scala-advent-of-code/discussions/945)
