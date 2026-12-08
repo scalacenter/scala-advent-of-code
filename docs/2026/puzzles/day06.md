@@ -7,6 +7,7 @@ import Solver from "../../../../../website/src/components/Solver.js"
 https://adventofcode.com/2026/day/6
 
 ## Solutions from the community
+- [Solution](https://codeberg.org/nichobi/adventofcode/src/branch/main/2026/06/solution.scala) by [Nicholas Boyd Isacsson](https://nichobi.com)
 
 - [Solution](https://github.com/merlinorg/advent-of-code/blob/main/src/main/scala/year2026/day06.scala) by [merlin](https://github.com/merlinorg)
 - [Solution](https://github.com/bishabosha/advent-of-code-2026/blob/main/day06.scala) by [Jamie Thompson](https://github.com/bishabosha)
