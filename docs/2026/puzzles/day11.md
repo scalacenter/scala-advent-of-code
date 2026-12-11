@@ -294,6 +294,10 @@ val combined: List[Interval] = inputs
 I specifically chose `List` in this case because it lends itself to efficient
 and tidy pattern matching.
 
+If we adopted a DIET such as cats-collections
+[Diet](https://typelevel.org/cats-collections/diet.html) for our interval
+list, then we would essentially get this behavior for free.
+
 ### Putting it all together
 
 To put it all together, we start with the interval $[2026,2026]$, which is the
