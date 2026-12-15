@@ -8,7 +8,6 @@ by [@merlinorg](https://github.com/merlinorg)
 
 https://adventofcode.com/2026/day/11
 
-
 ## Overview of problem
 
 This challenge is asking you to first compute the result of
@@ -33,7 +32,6 @@ enum Condition:
   case Greater(b: Long)
 ```
 
-
 ## Parsing the instructions
 
 The instructions come as a sequence of explicit statements:
@@ -48,13 +46,16 @@ We will parse this using [string interpolator pattern matching](https://docs.sca
 ```scala
 def parse(input: String): List[Instruction] =
   input.linesIterator.toList.collect:
-    case s"acc = acc + ${Long(a)}"                     => Add(a, None)
-    case s"acc = acc + ${Long(a)} if acc < ${Long(b)}" => Add(a, Some(Less(b)))
-    case s"acc = acc + ${Long(a)} if acc > ${Long(b)}" => Add(a, Some(Greater(b)))
-    case s"acc = ${Long(a)} - acc"                     => Subtract(a, None)
-    case s"acc = ${Long(a)} - acc if acc < ${Long(b)}" => Subtract(a, Some(Less(b)))
-    case s"acc = ${Long(a)} - acc if acc > ${Long(b)}" => Subtract(a, Some(Greater(b)))
-    case unknown                                       => throw Error(unknown)
+    case s"acc = acc + ${Long(a)}"                 => Add(a, None)
+    case s"acc = acc + ${Long(a)} ${Condition(c)}" => Add(a, Some(c))
+    case s"acc = ${Long(a)} - acc"                 => Subtract(a, None)
+    case s"acc = ${Long(a)} - acc ${Condition(c)}" => Subtract(a, Some(c))
+    case unknown                                   => throw Error(unknown)
+
+object Condition:
+  def unapply(s: String): Option[Condition] = PartialFunction.condOpt(s):
+    case s"if acc < ${L(b)}" => Less(b)
+    case s"if acc > ${L(b)}" => Greater(b)
 ```
 
 This uses a helper for parsing `Long` values:
@@ -141,7 +142,7 @@ The solution to this challenge becomes evident when you examine the actual
 puzzle inputs. The answer to the sample problem is the
 following list of values, 412, 415, 416, 421, 422, 423, 424, 429, 430, 433,
 438, 441, 442, 447, 448, 449, ... Looking closely, this contains surprisingly
-many sequences of consecutive numbers: 415–416, 421–424, 429–430, 441–442, 447–450. 
+many sequences of consecutive numbers: 415–416, 421–424, 429–430, 441–442, 447–450.
 
 In fact, running just the final instructions of my actual puzzle input by hand,
 it is clear that they are simply computing a single exponentially growing sequence
@@ -160,8 +161,7 @@ structures for modeling collections of ranges of numbers; see also
 
 For simplicity, we will just use a disjoint (meaning no overlapping) `List` of
 [`NumericRange.Inclusive`](https://www.scala-lang.org/api/current/scala/collection/immutable/NumericRange$$Inclusive.html).
-These are written as `1 to 10` which is the inclusive range from 1 through
-10. Ranges can be degenerate, so `11 to 10` is an empty range.
+These are written as `1 to 10` which is the inclusive range from 1 through 10. Ranges can be degenerate, so `11 to 10` is an empty range.
 
 To work with these ranges we will add a type alias and few useful extensions
 to count the number of values in a range and to exclude values above or below
@@ -186,10 +186,10 @@ instruction.
 First let's look at the arithmetic of reversing an instruction:
 
 - $acc ← acc + 1$ would transform the output range
-$[10, 15]$ into $[10 - 1, 15 - 1] = [9, 14]$.
+  $[10, 15]$ into $[10 - 1, 15 - 1] = [9, 14]$.
 - $acc ← 1 - acc$ would transform the output range
-$[10, 15]$ into $[1-15, 1-10] = [-14, -9]$ (note we swap the
-start and end).
+  $[10, 15]$ into $[1-15, 1-10] = [-14, -9]$ (note we swap the
+  start and end).
 
 Next, consider the effect of conditions: They convert one output into two possible
 inputs, either transformed (the condition was met) or unchanged (the
@@ -274,7 +274,7 @@ arithmetic instruction does not intrinsically generate an interval of numbers.
 Each instruction in reverse just produces up to two input values for each
 output value. An arbitrary set of instructions would just result in a sparse
 constellation of input values. The instructions in this puzzle are specifically
-constructed to produce adjacent numbers that *can* be combined into intervals.
+constructed to produce adjacent numbers that _can_ be combined into intervals.
 
 To do this, we will simply remove degenerate empty intervals, sort the
 remaining ones, and as we iterate (another left fold), we'll combine adjacent
@@ -319,6 +319,9 @@ intervals.map(_.fullSize).sum
 The full solution is as follows:
 
 ```scala
+import Instruction.*
+import Condition.*
+
 def part1(input: String): Long =
   parse(input).foldLeft(2026L):
     case (acc, Add(a, cond)) if cond.forall(_(acc))      => acc + a
@@ -380,12 +383,16 @@ end Condition
 
 def parse(input: String): List[Instruction] =
   input.linesIterator.toList.collect:
-    case s"acc = acc + ${Long(a)}"                     => Add(a, None)
-    case s"acc = acc + ${Long(a)} if acc < ${Long(b)}" => Add(a, Some(Less(b)))
-    case s"acc = acc + ${Long(a)} if acc > ${Long(b)}" => Add(a, Some(Greater(b)))
-    case s"acc = ${Long(a)} - acc"                     => Subtract(a, None)
-    case s"acc = ${Long(a)} - acc if acc < ${Long(b)}" => Subtract(a, Some(Less(b)))
-    case s"acc = ${Long(a)} - acc if acc > ${Long(b)}" => Subtract(a, Some(Greater(b)))
+    case s"acc = acc + ${Long(a)}"                 => Add(a, None)
+    case s"acc = acc + ${Long(a)} ${Condition(c)}" => Add(a, Some(c))
+    case s"acc = ${Long(a)} - acc"                 => Subtract(a, None)
+    case s"acc = ${Long(a)} - acc ${Condition(c)}" => Subtract(a, Some(c))
+    case unknown                                   => throw Error(unknown)
+
+object Condition:
+  def unapply(s: String): Option[Condition] = PartialFunction.condOpt(s):
+    case s"if acc < ${Long(b)}" => Less(b)
+    case s"if acc > ${Long(b)}" => Greater(b)
 
 object Long:
   def unapply(string: String): Option[Long] = string.toLongOption
